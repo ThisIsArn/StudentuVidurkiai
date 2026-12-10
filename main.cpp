@@ -24,10 +24,11 @@ void rusiuotiStudentus(list<Studentas>& studentai,
     studentai.sort(palyginimas);
 }
 
-int main() {
+template <typename Konteineris>
+int vykdytiPrograma() {
     srand(time(nullptr));
 
-    vector<Studentas> studentai;
+    Konteineris studentai;
 
     int duomenuBudas;
 
@@ -196,8 +197,8 @@ int main() {
     cout << "Studentu rusiavimo laikas: "
          << rusiavimoTrukme.count() << " sek.\n";
 
-    vector<Studentas> vargsiukai;
-    vector<Studentas> kietiakai;
+    Konteineris vargsiukai;
+    Konteineris kietiakai;
 
     int vertinimoBudas;
 
@@ -267,4 +268,24 @@ int main() {
         }
     }
     return 0;
+}
+
+int main() {
+    int konteinerioBudas;
+
+    cout << "Pasirinkite konteineri:\n";
+    cout << "1 - Vector\n";
+    cout << "2 - List\n";
+    cout << "Pasirinkimas: ";
+    cin >> konteinerioBudas;
+
+    if (konteinerioBudas == 1) {
+        return vykdytiPrograma<vector<Studentas>>();
+    }
+    else if (konteinerioBudas == 2) {
+        return vykdytiPrograma<list<Studentas>>();
+    }
+
+    cout << "Neteisingas pasirinkimas.\n";
+    return 1;
 }
