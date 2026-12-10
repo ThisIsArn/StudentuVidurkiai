@@ -7,15 +7,9 @@
 #include <ctime>
 #include <fstream>
 #include <sstream>
+#include "studentas.h"
 
 using namespace std;
-
-struct Studentas {
-    string vardas;
-    string pavarde;
-    vector<int> namuDarbai;
-    int egzaminas;
-};
 
 int main() {
     srand(time(nullptr));
