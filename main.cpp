@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cstdlib>
 #include <ctime>
+#include <chrono>
 #include "studentas.h"
 #include "failai.h"
 
@@ -20,6 +21,7 @@ int main() {
     cout << "Pasirinkite duomenu ivedimo buda:\n";
     cout << "1 - Ivesti studentus\n";
     cout << "2 - Nuskaityti studentus is failo\n";
+    cout << "3 - Generuoti studentu failus\n";
     cout << "Pasirinkimas: ";
     cin >> duomenuBudas;
 
@@ -95,6 +97,26 @@ int main() {
         cin >> failoPavadinimas;
 
         nuskaitytiFaila(studentai, failoPavadinimas);
+    }
+    else if (duomenuBudas == 3) {
+        vector<int> dydziai = {
+            1000, 10000, 100000, 1000000, 10000000
+        };
+
+        for (int dydis : dydziai) {
+            auto pradzia = chrono::steady_clock::now();
+
+            generuotiFaila(dydis);
+
+            auto pabaiga = chrono::steady_clock::now();
+
+            chrono::duration<double> trukme = pabaiga - pradzia;
+
+            cout << "Failo kurimo laikas: "
+                 << trukme.count() << " sek.\n\n";
+        }
+
+        return 0;
     }
 
     sort(studentai.begin(), studentai.end(),

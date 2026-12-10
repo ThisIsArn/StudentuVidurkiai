@@ -2,6 +2,7 @@
 #include <iostream>
 #include <fstream>
 #include <sstream>
+#include <cstdlib>
 
 using namespace std;
 
@@ -50,4 +51,37 @@ void nuskaitytiFaila(vector<Studentas>& studentai,
     }
 
     failas.close();
+}
+
+void generuotiFaila(int studentuKiekis) {
+    string failoPavadinimas = "generuoti" +
+                             to_string(studentuKiekis) + ".txt";
+
+    ofstream failas(failoPavadinimas);
+
+    if (!failas) {
+        cout << "Nepavyko sukurti failo.\n";
+        return;
+    }
+
+    failas << "Vardas Pavarde ND1 ND2 ND3 ND4 ND5 Egzaminas\n";
+
+    for (int i = 1; i <= studentuKiekis; i++) {
+        failas << "Vardas" << i << " Pavarde" << i;
+
+        for (int j = 0; j < 5; j++) {
+            failas << " " << rand() % 10 + 1;
+        }
+
+        failas << " " << rand() % 10 + 1 << "\n";
+    }
+
+    failas.close();
+
+    if (!failas) {
+        cout << "Klaida irasant duomenis i faila.\n";
+        return;
+    }
+
+    cout << "Sukurtas failas: " << failoPavadinimas << endl;
 }
