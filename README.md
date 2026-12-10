@@ -69,35 +69,41 @@ Programos paleidimas:
 
 Visuose testuose studentai buvo rūšiuojami pagal vardą ir skirstomi į grupes pagal galutinį pažymį, apskaičiuotą naudojant vidurkį.
 
+Kiekvieno dydžio failas buvo testuojamas tris kartus. Lentelėse pateikti trijų bandymų aritmetiniai vidurkiai.
+
 Visi laikai pateikti sekundėmis.
 
 | Studentų kiekis | Nuskaitymas | Skaičiavimas | Rūšiavimas | Skirstymas | Išvedimas |
 |----------------:|------------:|-------------:|-----------:|-----------:|----------:|
-| 1 000           | 0.002115    | 0.000241     | 0.001844   | 0.000486   | 0.003926  |
-| 10 000          | 0.018437    | 0.002934     | 0.025632   | 0.004121   | 0.023576  |
-| 100 000         | 0.173409    | 0.024789     | 0.335693   | 0.037492   | 0.182622  |
-| 1 000 000       | 1.692280    | 0.241890     | 3.977910   | 0.404504   | 1.943870  |
-| 10 000 000      | 18.315300   | 2.488610     | 48.451900  | 3.914660   | 22.023900 |
+| 1 000           | 0.003632    | 0.000244     | 0.001814   | 0.000456   | 0.018854  |
+| 10 000          | 0.020201    | 0.002670     | 0.025734   | 0.003937   | 0.021702  |
+| 100 000         | 0.174706    | 0.025183     | 0.324470   | 0.037670   | 0.186111  |
+| 1 000 000       | 1.698693    | 0.244331     | 4.031287   | 0.406856   | 1.880890  |
+| 10 000 000      | 18.127867   | 2.444800     | 48.183233  | 3.697363   | 19.554933 |
 
 ### Bendras išmatuotas operacijų laikas
 
-| Studentų kiekis | Laikas (s) |
-|----------------:|-----------:|
-| 1 000           | 0.008611   |
-| 10 000          | 0.074701   |
-| 100 000         | 0.754005   |
-| 1 000 000       | 8.260454   |
-| 10 000 000      | 95.194370  |
+| Studentų kiekis | Vidutinis laikas (s) |
+|----------------:|---------------------:|
+| 1 000           | 0.025001             |
+| 10 000          | 0.074245             |
+| 100 000         | 0.748140             |
+| 1 000 000       | 8.262056             |
+| 10 000 000      | 92.008197            |
 
-Bendras laikas apskaičiuotas sudedant penkių išmatuotų operacijų laikus.
+Bendras vidutinis laikas apskaičiuotas sudedant penkių išmatuotų operacijų laikų vidurkius prieš juos suapvalinant.
 
 ## Tyrimo išvados
 
 - Programa sėkmingai apdorojo visus penkis skirtingo dydžio studentų failus.
+- Iš viso atlikta 15 programos spartos bandymų.
 - Didėjant studentų kiekiui, didėja programos vykdymo laikas.
 - Didesniuose duomenų rinkiniuose daugiausia laiko užima studentų rūšiavimas.
-- Apdorojant 10 milijonų studentų, rūšiavimas sudarė apie 51 % bendro išmatuoto operacijų laiko.
-- Skirstant 10 milijonų studentų į dvi grupes, pastebėtas didelis operatyviosios atminties naudojimas, nes studentų duomenys kopijuojami į papildomus vektorius.
-- Visų testų metu studentai buvo sėkmingai suskirstyti į dvi grupes.
+- Apdorojant 10 milijonų studentų, rūšiavimas sudarė apie 52,4 % bendro vidutinio išmatuoto operacijų laiko.
+- 10 milijonų studentų apdorojimas vidutiniškai truko apie 92 sekundes.
+- Skirstant studentus į dvi grupes, pastebėtas operatyviosios atminties naudojimo padidėjimas, nes studentų duomenys kopijuojami į papildomus vektorius.
+- Programai baigus darbą, operatyviosios atminties naudojimas grįžo beveik į pradinį lygį.
+- Pakartotinių bandymų metu studentų pasiskirstymas į grupes išliko vienodas.
+- Atskirų bandymų rezultatai šiek tiek skyrėsi dėl sistemos apkrovos ir failų skaitymo bei rašymo spartos svyravimų.
 
-Kiekvieno dydžio failas buvo testuojamas vieną kartą, todėl rezultatai gali šiek tiek skirtis pakartojus tyrimą.
+Siekiant sumažinti atsitiktinių laiko svyravimų įtaką, kiekvieno dydžio failas buvo testuojamas tris kartus ir apskaičiuoti rezultatų vidurkiai.
