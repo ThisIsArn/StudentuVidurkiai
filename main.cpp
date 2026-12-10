@@ -96,7 +96,16 @@ int main() {
         cout << "Iveskite failo pavadinima: ";
         cin >> failoPavadinimas;
 
+        auto pradzia = chrono::steady_clock::now();
+
         nuskaitytiFaila(studentai, failoPavadinimas);
+
+        auto pabaiga = chrono::steady_clock::now();
+
+        chrono::duration<double> trukme = pabaiga - pradzia;
+
+        cout << "Failo nuskaitymo laikas: "
+             << trukme.count() << " sek.\n";
     }
     else if (duomenuBudas == 3) {
         vector<int> dydziai = {
@@ -119,6 +128,8 @@ int main() {
         return 0;
     }
 
+    auto skaiciavimoPradzia = chrono::steady_clock::now();
+
     for (Studentas& studentas : studentai) {
         double vidurkis = skaiciuotiVidurki(studentas);
         double mediana = skaiciuotiMediana(studentas);
@@ -126,6 +137,13 @@ int main() {
         studentas.galutinisVid = skaiciuotiGalutini(vidurkis, studentas.egzaminas);
         studentas.galutinisMed = skaiciuotiGalutini(mediana, studentas.egzaminas);
     }
+
+    auto skaiciavimoPabaiga = chrono::steady_clock::now();
+
+    chrono::duration<double> skaiciavimoTrukme = skaiciavimoPabaiga - skaiciavimoPradzia;
+
+    cout << "Galutiniu pazymiu skaiciavimo laikas: "
+         << skaiciavimoTrukme.count() << " sek.\n";
 
     int rusiavimoBudas;
 
@@ -142,6 +160,8 @@ int main() {
         return 1;
     }
 
+    auto rusiavimoPradzia = chrono::steady_clock::now();
+
     sort(studentai.begin(), studentai.end(),
         [rusiavimoBudas](const Studentas& a, const Studentas& b) {
             if (rusiavimoBudas == 1)
@@ -155,6 +175,13 @@ int main() {
 
             return a.pavarde < b.pavarde;
         });
+
+    auto rusiavimoPabaiga = chrono::steady_clock::now();
+
+    chrono::duration<double> rusiavimoTrukme = rusiavimoPabaiga - rusiavimoPradzia;
+
+    cout << "Studentu rusiavimo laikas: "
+         << rusiavimoTrukme.count() << " sek.\n";
 
     vector<Studentas> vargsiukai;
     vector<Studentas> kietiakai;
@@ -171,6 +198,8 @@ int main() {
         cout << "Neteisingas pasirinkimas.\n";
         return 1;
     }
+
+    auto skirstymoPradzia = chrono::steady_clock::now();
 
     for (const Studentas& studentas : studentai) {
         double galutinis;
@@ -190,21 +219,39 @@ int main() {
         }
     }
 
+    auto skirstymoPabaiga = chrono::steady_clock::now();
+
+    chrono::duration<double> skirstymoTrukme = skirstymoPabaiga - skirstymoPradzia;
+
+    cout << "Studentu skirstymo laikas: "
+         << skirstymoTrukme.count() << " sek.\n";
+
     cout << "\nVargsiuku kiekis: " << vargsiukai.size() << endl;
     cout << "Kietiaku kiekis: " << kietiakai.size() << endl;
     
+    auto isvedimoPradzia = chrono::steady_clock::now();
+
     isvestiFaila(vargsiukai, "vargsiukai.txt");
     isvestiFaila(kietiakai, "kietiakai.txt");
 
-    cout << "\nVardas          Pavarde         Galutinis (Vid.)     Galutinis (Med.)\n";
-    cout << "--------------------------------------------------------------------\n";
+    auto isvedimoPabaiga = chrono::steady_clock::now();
 
-    for (const Studentas& studentas : studentai) {
-        cout << left
-            << setw(16) << studentas.vardas
-            << setw(16) << studentas.pavarde
-            << setw(20) << fixed << setprecision(2) << studentas.galutinisVid
-            << studentas.galutinisMed << endl;
+    chrono::duration<double> isvedimoTrukme = isvedimoPabaiga - isvedimoPradzia;
+
+    cout << "Rezultatu irasymo i failus laikas: "
+         << isvedimoTrukme.count() << " sek.\n";
+
+    if (studentai.size() <= 100) {
+        cout << "\nVardas          Pavarde         Galutinis (Vid.)     Galutinis (Med.)\n";
+        cout << "--------------------------------------------------------------------\n";
+
+        for (const Studentas& studentas : studentai) {
+            cout << left
+                 << setw(16) << studentas.vardas
+                 << setw(16) << studentas.pavarde
+                 << setw(20) << fixed << setprecision(2) << studentas.galutinisVid
+                 << studentas.galutinisMed << endl;
+        }
     }
     return 0;
 }
