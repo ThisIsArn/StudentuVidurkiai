@@ -119,26 +119,65 @@ int main() {
         return 0;
     }
 
+    for (Studentas& studentas : studentai) {
+        double vidurkis = skaiciuotiVidurki(studentas);
+        double mediana = skaiciuotiMediana(studentas);
+
+        studentas.galutinisVid = skaiciuotiGalutini(vidurkis, studentas.egzaminas);
+        studentas.galutinisMed = skaiciuotiGalutini(mediana, studentas.egzaminas);
+    }
+
     sort(studentai.begin(), studentai.end(),
         [](const Studentas& a, const Studentas& b) {
             return a.pavarde < b.pavarde;
         });
 
+    vector<Studentas> vargsiukai;
+    vector<Studentas> kietiakai;
+
+    int vertinimoBudas;
+
+    cout << "\nPasirinkite studentu skirstymo buda:\n";
+    cout << "1 - Pagal vidurki\n";
+    cout << "2 - Pagal mediana\n";
+    cout << "Pasirinkimas: ";
+    cin >> vertinimoBudas;
+
+    if (vertinimoBudas != 1 && vertinimoBudas != 2) {
+        cout << "Neteisingas pasirinkimas.\n";
+        return 1;
+    }
+
+    for (const Studentas& studentas : studentai) {
+        double galutinis;
+
+        if (vertinimoBudas == 1) {
+            galutinis = studentas.galutinisVid;
+        }
+        else {
+            galutinis = studentas.galutinisMed;
+        }
+
+        if (galutinis < 5.0) {
+            vargsiukai.push_back(studentas);
+        }
+        else {
+            kietiakai.push_back(studentas);
+        }
+    }
+
+    cout << "\nVargsiuku kiekis: " << vargsiukai.size() << endl;
+    cout << "Kietiaku kiekis: " << kietiakai.size() << endl;
+
     cout << "\nVardas          Pavarde         Galutinis (Vid.)     Galutinis (Med.)\n";
     cout << "--------------------------------------------------------------------\n";
 
-    for (Studentas& studentas : studentai) {
-        double vidurkis = skaiciuotiVidurki(studentas);
-        double mediana = skaiciuotiMediana(studentas);
-
-        double galutinisVid = skaiciuotiGalutini(vidurkis, studentas.egzaminas);
-        double galutinisMed = skaiciuotiGalutini(mediana, studentas.egzaminas);
-
+    for (const Studentas& studentas : studentai) {
         cout << left
-             << setw(16) << studentas.vardas
-             << setw(16) << studentas.pavarde
-             << setw(20) << fixed << setprecision(2) << galutinisVid
-             << galutinisMed << endl;
+            << setw(16) << studentas.vardas
+            << setw(16) << studentas.pavarde
+            << setw(20) << fixed << setprecision(2) << studentas.galutinisVid
+            << studentas.galutinisMed << endl;
     }
     return 0;
 }

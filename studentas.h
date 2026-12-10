@@ -9,6 +9,8 @@ struct Studentas {
     std::string pavarde;
     std::vector<int> namuDarbai;
     int egzaminas;
+    double galutinisVid = 0.0;
+    double galutinisMed = 0.0;
 };
 
 double skaiciuotiVidurki(const Studentas& studentas);
