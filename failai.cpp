@@ -7,7 +7,8 @@
 
 using namespace std;
 
-void nuskaitytiFaila(vector<Studentas>& studentai,
+template <typename Konteineris>
+void nuskaitytiFailaImpl(Konteineris& studentai,
                      string failoPavadinimas) {
     
     ifstream failas;
@@ -52,6 +53,16 @@ void nuskaitytiFaila(vector<Studentas>& studentai,
     }
 
     failas.close();
+}
+
+void nuskaitytiFaila(vector<Studentas>& studentai,
+                    string failoPavadinimas) {
+    nuskaitytiFailaImpl(studentai, failoPavadinimas);
+}
+
+void nuskaitytiFaila(list<Studentas>& studentai,
+                    string failoPavadinimas) {
+    nuskaitytiFailaImpl(studentai, failoPavadinimas);
 }
 
 void generuotiFaila(int studentuKiekis) {
