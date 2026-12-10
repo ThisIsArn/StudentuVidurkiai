@@ -10,4 +10,7 @@ void nuskaitytiFaila(std::vector<Studentas>& studentai,
 
 void generuotiFaila(int studentuKiekis);
 
+void isvestiFaila(const std::vector<Studentas>& studentai,
+                  std::string failoPavadinimas);
+
 #endif

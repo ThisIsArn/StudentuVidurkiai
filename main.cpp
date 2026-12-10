@@ -168,6 +168,9 @@ int main() {
 
     cout << "\nVargsiuku kiekis: " << vargsiukai.size() << endl;
     cout << "Kietiaku kiekis: " << kietiakai.size() << endl;
+    
+    isvestiFaila(vargsiukai, "vargsiukai.txt");
+    isvestiFaila(kietiakai, "kietiakai.txt");
 
     cout << "\nVardas          Pavarde         Galutinis (Vid.)     Galutinis (Med.)\n";
     cout << "--------------------------------------------------------------------\n";

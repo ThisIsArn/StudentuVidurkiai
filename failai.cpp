@@ -3,6 +3,7 @@
 #include <fstream>
 #include <sstream>
 #include <cstdlib>
+#include <iomanip>
 
 using namespace std;
 
@@ -84,4 +85,32 @@ void generuotiFaila(int studentuKiekis) {
     }
 
     cout << "Sukurtas failas: " << failoPavadinimas << endl;
+}
+
+void isvestiFaila(const vector<Studentas>& studentai,
+                  string failoPavadinimas) {
+
+    ofstream failas(failoPavadinimas);
+
+    if (!failas) {
+        cout << "Nepavyko sukurti failo.\n";
+        return;
+    }
+
+    failas << left
+           << setw(20) << "Vardas"
+           << setw(20) << "Pavarde"
+           << setw(20) << "Galutinis (Vid.)"
+           << "Galutinis (Med.)\n";
+
+    for (const Studentas& studentas : studentai) {
+        failas << left
+               << setw(20) << studentas.vardas
+               << setw(20) << studentas.pavarde
+               << setw(20) << fixed << setprecision(2)
+               << studentas.galutinisVid
+               << studentas.galutinisMed << "\n";
+    }
+    
+    failas.close();
 }
