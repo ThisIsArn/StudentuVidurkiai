@@ -98,7 +98,8 @@ void generuotiFaila(int studentuKiekis) {
     cout << "Sukurtas failas: " << failoPavadinimas << endl;
 }
 
-void isvestiFaila(const vector<Studentas>& studentai,
+template <typename Konteineris>
+void isvestiFailaImpl(const Konteineris& studentai,
                   string failoPavadinimas) {
 
     ofstream failas(failoPavadinimas);
@@ -124,4 +125,14 @@ void isvestiFaila(const vector<Studentas>& studentai,
     }
     
     failas.close();
+}
+
+void isvestiFaila(const vector<Studentas>& studentai,
+                  string failoPavadinimas) {
+    isvestiFailaImpl(studentai, failoPavadinimas);
+}
+
+void isvestiFaila(const list<Studentas>& studentai,
+                  string failoPavadinimas) {
+    isvestiFailaImpl(studentai, failoPavadinimas);
 }
