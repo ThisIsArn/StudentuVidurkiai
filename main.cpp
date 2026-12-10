@@ -148,30 +148,12 @@ int main() {
     cout << "--------------------------------------------------------------------\n";
 
     for (Studentas& studentas : studentai) {
-        double suma = 0;
+        double vidurkis = skaiciuotiVidurki(studentas);
+        double mediana = skaiciuotiMediana(studentas);
 
-        for (int pazymys : studentas.namuDarbai) {
-           suma += pazymys;
-        }
-
-        double vidurkis = suma / studentas.namuDarbai.size();
-
-        sort(studentas.namuDarbai.begin(), studentas.namuDarbai.end());
-
-        double mediana;
-        int dydis = studentas.namuDarbai.size();
-
-        if (dydis % 2 == 0) {
-            mediana = (studentas.namuDarbai[dydis / 2 - 1] +
-                       studentas.namuDarbai[dydis / 2]) / 2.0;
-        }
-        else {
-            mediana = studentas.namuDarbai[dydis/2];
-        }
-
-        double galutinisVid = 0.5 * vidurkis + 0.5 * studentas.egzaminas;
-        double galutinisMed = 0.5 * mediana + 0.5 * studentas.egzaminas;
-
+        double galutinisVid = skaiciuotiGalutini(vidurkis, studentas.egzaminas);
+        double galutinisMed = skaiciuotiGalutini(mediana, studentas.egzaminas);
+        
         cout << left
              << setw(16) << studentas.vardas
              << setw(16) << studentas.pavarde

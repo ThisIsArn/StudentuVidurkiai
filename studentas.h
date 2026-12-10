@@ -11,4 +11,8 @@ struct Studentas {
     int egzaminas;
 };
 
+double skaiciuotiVidurki(const Studentas& studentas);
+double skaiciuotiMediana(const Studentas& studentas);
+double skaiciuotiGalutini(double rezultatas, int egzaminas);
+
 #endif
