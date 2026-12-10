@@ -5,9 +5,8 @@
 #include <algorithm>
 #include <cstdlib>
 #include <ctime>
-#include <fstream>
-#include <sstream>
 #include "studentas.h"
+#include "failai.h"
 
 using namespace std;
 
@@ -95,48 +94,7 @@ int main() {
         cout << "Iveskite failo pavadinima: ";
         cin >> failoPavadinimas;
 
-        ifstream failas;
-        failas.open(failoPavadinimas);
-
-        while (!failas) {
-            cout << "Nepavyko atidaryti failo. Bandykite dar karta: ";
-            cin >> failoPavadinimas;
-
-            failas.clear();
-            failas.open(failoPavadinimas);
-        }
-
-        string antraste;
-        getline(failas, antraste);
-
-        stringstream ss(antraste);
-        string stulpelis;
-        int ndKiekis = 0;
-
-        while (ss >> stulpelis) {
-            if (stulpelis.substr(0, 2) == "ND") {
-                ndKiekis++;
-            }
-        }
-
-        Studentas studentas;
-
-        while (failas >> studentas.vardas >> studentas.pavarde) {
-            int pazymys;
-
-            for (int i = 0; i < ndKiekis; i++) {
-                failas >> pazymys;
-                studentas.namuDarbai.push_back(pazymys);
-            }
-
-            failas >> studentas.egzaminas;
-
-            studentai.push_back(studentas);
-
-            studentas = Studentas();
-        }
-
-        failas.close();
+        nuskaitytiFaila(studentai, failoPavadinimas);
     }
 
     sort(studentai.begin(), studentai.end(),
@@ -153,7 +111,7 @@ int main() {
 
         double galutinisVid = skaiciuotiGalutini(vidurkis, studentas.egzaminas);
         double galutinisMed = skaiciuotiGalutini(mediana, studentas.egzaminas);
-        
+
         cout << left
              << setw(16) << studentas.vardas
              << setw(16) << studentas.pavarde
