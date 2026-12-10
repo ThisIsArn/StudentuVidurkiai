@@ -127,8 +127,32 @@ int main() {
         studentas.galutinisMed = skaiciuotiGalutini(mediana, studentas.egzaminas);
     }
 
+    int rusiavimoBudas;
+
+    cout << "\nPasirinkite studentu rusiavimo buda:\n";
+    cout << "1 - Pagal varda\n";
+    cout << "2 - Pagal pavarde\n";
+    cout << "3 - Pagal galutini vidurki\n";
+    cout << "4 - Pagal galutine mediana\n";
+    cout << "Pasirinkimas: ";
+    cin >> rusiavimoBudas;
+
+    if (!cin || rusiavimoBudas < 1 || rusiavimoBudas > 4) {
+        cout << "Neteisingas pasirinkimas.\n";
+        return 1;
+    }
+
     sort(studentai.begin(), studentai.end(),
-        [](const Studentas& a, const Studentas& b) {
+        [rusiavimoBudas](const Studentas& a, const Studentas& b) {
+            if (rusiavimoBudas == 1)
+                return a.vardas < b.vardas;
+
+            if (rusiavimoBudas == 3)
+                return a.galutinisVid < b.galutinisVid;
+
+            if (rusiavimoBudas == 4)
+                return a.galutinisMed < b.galutinisMed;
+
             return a.pavarde < b.pavarde;
         });
 
