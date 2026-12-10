@@ -1,6 +1,7 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <list>
 #include <iomanip>
 #include <algorithm>
 #include <cstdlib>
@@ -10,6 +11,18 @@
 #include "failai.h"
 
 using namespace std;
+
+template <typename Palyginimas>
+void rusiuotiStudentus(vector<Studentas>& studentai,
+                       Palyginimas palyginimas) {
+    sort(studentai.begin(), studentai.end(), palyginimas);
+}
+
+template <typename Palyginimas>
+void rusiuotiStudentus(list<Studentas>& studentai,
+                       Palyginimas palyginimas) {
+    studentai.sort(palyginimas);
+}
 
 int main() {
     srand(time(nullptr));
@@ -162,7 +175,7 @@ int main() {
 
     auto rusiavimoPradzia = chrono::steady_clock::now();
 
-    sort(studentai.begin(), studentai.end(),
+    rusiuotiStudentus(studentai,
         [rusiavimoBudas](const Studentas& a, const Studentas& b) {
             if (rusiavimoBudas == 1)
                 return a.vardas < b.vardas;
