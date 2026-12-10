@@ -255,16 +255,32 @@ int vykdytiPrograma() {
     cout << "Rezultatu irasymo i failus laikas: "
          << isvedimoTrukme.count() << " sek.\n";
 
-    if (studentai.size() <= 100) {
-        cout << "\nVardas          Pavarde         Galutinis (Vid.)     Galutinis (Med.)\n";
-        cout << "--------------------------------------------------------------------\n";
+    if (duomenuBudas == 1 || studentai.size() <= 100) {
+        cout << "\n" << left
+             << setw(16) << "Vardas"
+             << setw(16) << "Pavarde"
+             << setw(20) << "Galutinis (Vid.)"
+             << setw(21) << "Galutinis (Med.)";
+
+        if (duomenuBudas == 1) {
+            cout << "Atminties adresas";
+        }
+
+        cout << endl;
+        cout << string(90, '-') << endl;
 
         for (const Studentas& studentas : studentai) {
             cout << left
                  << setw(16) << studentas.vardas
                  << setw(16) << studentas.pavarde
                  << setw(20) << fixed << setprecision(2) << studentas.galutinisVid
-                 << studentas.galutinisMed << endl;
+                 << setw(21) << studentas.galutinisMed;
+
+                 if (duomenuBudas == 1) {
+                    cout << &studentas;
+                 }
+
+                 cout << endl;
         }
     }
     return 0;
