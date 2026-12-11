@@ -233,3 +233,21 @@ Naudojant `std::vector`, rūšiavimas atliekamas su `std::sort()`, kurio metu st
 Abiejų rūšiavimo algoritmų laiko sudėtingumas yra O(n log n), tačiau praktinė jų sparta priklauso nuo duomenų struktūros, objektų dydžio, algoritmo realizacijos ir kompiliatoriaus optimizacijų.
 
 Šio tyrimo rezultatai rodo, kad konkrečioje programos realizacijoje ir testavimo aplinkoje `std::list` buvo efektyvesnis pagal bendrą išmatuotą operacijų laiką. Tačiau tai nereiškia, kad `std::list` visais atvejais yra spartesnis už `std::vector`.
+
+### Studentų objektų adresai atmintyje
+
+Įvedant studentų duomenis rankiniu būdu, programa kartu su studentų duomenimis išveda jų objektų adresus operatyviojoje atmintyje.
+
+#### std::vector
+
+![Vector objektų adresai](screenshots/vector_atmintis.png)
+
+Naudojant `std::vector`, studentų objektai saugomi vientisoje atminties srityje. Atlikto bandymo metu gretimų studentų objektų adresai skyrėsi 112 baitų.
+
+#### std::list
+
+![List objektų adresai](screenshots/list_atmintis.png)
+
+Naudojant `std::list`, studentų objektai saugomi atskiruose susietuose mazguose, todėl jų adresai nebūtinai yra nuoseklūs.
+
+Pateikti pavyzdžiai iliustruoja skirtingą konteinerių elementų išdėstymą atmintyje. Objektų adresai kiekvieno programos paleidimo metu gali skirtis.
