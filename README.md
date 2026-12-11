@@ -156,3 +156,55 @@ g++ main.cpp studentas.cpp failai.cpp -o main.exe
 ```
 
 Visi bandymai atlikti tame pačiame kompiuteryje, naudojant tuos pačius duomenų failus ir vienodus programos nustatymus.
+
+### Tyrimo rezultatai
+
+Lentelėse pateikti trijų bandymų aritmetiniai vidurkiai. Visi laikai pateikti sekundėmis, suapvalinti iki šešių skaitmenų po kablelio.
+
+#### std::vector
+
+| Studentų kiekis | Nuskaitymas | Skaičiavimas | Rūšiavimas | Skirstymas | Išvedimas |
+|----------------:|------------:|-------------:|-----------:|-----------:|----------:|
+| 1 000           | 0.002418    | 0.000252     | 0.001954   | 0.000464   | 0.003646  |
+| 10 000          | 0.025400    | 0.002947     | 0.026232   | 0.003932   | 0.020798  |
+| 100 000         | 0.187981    | 0.024522     | 0.334960   | 0.040873   | 0.189366  |
+| 1 000 000       | 1.758953    | 0.242378     | 4.089560   | 0.428981   | 1.837103  |
+| 10 000 000      | 18.715867   | 2.429213     | 48.945600  | 3.808133   | 18.598233 |
+
+#### std::list
+
+| Studentų kiekis | Nuskaitymas | Skaičiavimas | Rūšiavimas | Skirstymas | Išvedimas |
+|----------------:|------------:|-------------:|-----------:|-----------:|----------:|
+| 1 000           | 0.002169    | 0.000287     | 0.000323   | 0.000385   | 0.003568  |
+| 10 000          | 0.017430    | 0.003359     | 0.003883   | 0.003725   | 0.022310  |
+| 100 000         | 0.175204    | 0.029826     | 0.055140   | 0.036690   | 0.195933  |
+| 1 000 000       | 1.760873    | 0.297822     | 0.631965   | 0.360740   | 1.899870  |
+| 10 000 000      | 17.654400   | 2.956853     | 7.835307   | 3.736143   | 18.748267 |
+
+### Bendro išmatuoto operacijų laiko palyginimas
+
+| Studentų kiekis | Vector (s) | List (s)  | List laiko sumažėjimas (%) |
+|----------------:|-----------:|----------:|---------------------------:|
+| 1 000           | 0.008735   | 0.006731  | 22.93 %                    |
+| 10 000          | 0.079310   | 0.050707  | 36.07 %                    |
+| 100 000         | 0.777702   | 0.492791  | 36.63 %                    |
+| 1 000 000       | 8.356975   | 4.951270  | 40.75 %                    |
+| 10 000 000      | 92.497047  | 50.930970 | 44.94 %                    |
+
+Bendras vidutinis laikas apskaičiuotas sudedant penkių išmatuotų operacijų laikų vidurkius prieš juos suapvalinant.
+
+Laiko sumažėjimas procentais apskaičiuotas pagal formulę:
+
+`(Vector laikas - List laikas) / Vector laikas * 100 %`
+
+### Studentų pasiskirstymas į grupes
+
+| Studentų kiekis | Vargšiukai | Kietiakai |
+|----------------:|-----------:|----------:|
+| 1 000           | 370        | 630       |
+| 10 000          | 3 830      | 6 170     |
+| 100 000         | 39 198     | 60 802    |
+| 1 000 000       | 390 131    | 609 869   |
+| 10 000 000      | 3 897 138  | 6 102 862 |
+
+Naudojant abu konteinerius ir kartojant bandymus, studentų pasiskirstymas į grupes išliko vienodas.
