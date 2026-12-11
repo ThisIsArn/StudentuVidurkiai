@@ -25,6 +25,17 @@ Objektinio programavimo užduotis.
 - Programos veikimo laiko matavimas.
 - Failo atidarymo klaidų apdorojimas.
 
+### v0.3
+
+- Galimybė pasirinkti studentų duomenų konteinerį: `std::vector` arba `std::list`.
+- Šabloninių funkcijų naudojimas siekiant išvengti programos kodo dubliavimo.
+- Abiejų konteinerių palaikymas nuskaitant duomenis, skaičiuojant pažymius, rūšiuojant, skirstant studentus ir išvedant rezultatus.
+- Studentų rūšiavimas naudojant `std::sort()` arba `list.sort()`, priklausomai nuo pasirinkto konteinerio.
+- Studentų objektų adresų atmintyje išvedimas įvedant duomenis rankiniu būdu.
+- Abiejų konteinerių spartos palyginimas naudojant vienodus duomenų failus.
+- Atlikta 30 spartos bandymų ir apskaičiuoti jų rezultatų vidurkiai.
+- Tyrimo rezultatų dokumentavimas lentelėmis, nuotraukomis ir išvadomis.
+
 ## Programos paleidimas
 
 Kompiliavimas naudojant g++:
