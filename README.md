@@ -251,3 +251,25 @@ Naudojant `std::vector`, studentų objektai saugomi vientisoje atminties srityje
 Naudojant `std::list`, studentų objektai saugomi atskiruose susietuose mazguose, todėl jų adresai nebūtinai yra nuoseklūs.
 
 Pateikti pavyzdžiai iliustruoja skirtingą konteinerių elementų išdėstymą atmintyje. Objektų adresai kiekvieno programos paleidimo metu gali skirtis.
+
+### Spartos bandymų nuotraukos
+
+Pateikiamos pasirinktų spartos bandymų nuotraukos, kuriose matomi atskirų programos operacijų vykdymo laikai.
+
+#### 1 000 000 studentų – std::vector
+
+![Vector 1000000](screenshots/vector_1000000.png)
+
+#### 1 000 000 studentų – std::list
+
+![List 1000000](screenshots/list_1000000.png)
+
+#### 10 000 000 studentų – std::vector
+
+![Vector 10000000](screenshots/vector_10000000.png)
+
+#### 10 000 000 studentų – std::list
+
+![List 10000000](screenshots/list_10000000.png)
+
+Nuotraukose pateikti pavienių bandymų rezultatai, o tyrimo lentelėse – trijų bandymų aritmetiniai vidurkiai.
