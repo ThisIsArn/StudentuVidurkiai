@@ -139,3 +139,20 @@ Matuojami programos veikimo etapai:
 Laikas matuojamas naudojant `std::chrono::steady_clock`.
 
 Galutiniams rezultatams naudojamas trijų bandymų aritmetinis vidurkis. Bendras laikas apskaičiuojamas sudedant penkių matuojamų etapų laikus.
+
+### Testavimo sistemos parametrai
+
+- Kompiuteris: Lenovo IdeaPad Gaming 3 15ARH05
+- Procesorius (CPU): AMD Ryzen 5 4600H
+- Operatyvioji atmintis (RAM): 16 GB
+- Duomenų kaupiklis: SK Hynix HFM256GDHTNI-87A0B (256 GB SSD)
+- Kompiliavimo aplinka: MSYS2 UCRT64
+- Kompiliavimas: be papildomų optimizavimo parametrų
+
+Naudota kompiliavimo komanda:
+
+```bash
+g++ main.cpp studentas.cpp failai.cpp -o main.exe
+```
+
+Visi bandymai atlikti tame pačiame kompiuteryje, naudojant tuos pačius duomenų failus ir vienodus programos nustatymus.
