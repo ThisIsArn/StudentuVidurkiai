@@ -107,3 +107,35 @@ Bendras vidutinis laikas apskaičiuotas sudedant penkių išmatuotų operacijų 
 - Atskirų bandymų rezultatai šiek tiek skyrėsi dėl sistemos apkrovos ir failų skaitymo bei rašymo spartos svyravimų.
 
 Siekiant sumažinti atsitiktinių laiko svyravimų įtaką, kiekvieno dydžio failas buvo testuojamas tris kartus ir apskaičiuoti rezultatų vidurkiai.
+
+## v0.3 – Konteinerių spartos tyrimas
+
+### Tyrimo tikslas
+
+Ištirti ir palyginti programos veikimo spartą naudojant du skirtingus C++ konteinerius: `std::vector` ir `std::list`.
+
+### Tyrimo metodika
+
+Tyrimui naudojami anksčiau v0.2 versijoje sugeneruoti studentų duomenų failai:
+
+- 1 000 studentų
+- 10 000 studentų
+- 100 000 studentų
+- 1 000 000 studentų
+- 10 000 000 studentų
+
+Su kiekvienu konteineriu ir kiekvienu failu atlikta po 3 bandymus. Iš viso atlikta 30 spartos bandymų.
+
+Visų bandymų metu studentai rūšiuojami pagal vardą ir skirstomi į dvi kategorijas pagal galutinį pažymį, apskaičiuotą naudojant namų darbų vidurkį.
+
+Matuojami programos veikimo etapai:
+
+- Duomenų nuskaitymas iš failo.
+- Galutinių pažymių skaičiavimas.
+- Studentų rūšiavimas.
+- Studentų skirstymas į dvi kategorijas.
+- Rezultatų įrašymas į failus.
+
+Laikas matuojamas naudojant `std::chrono::steady_clock`.
+
+Galutiniams rezultatams naudojamas trijų bandymų aritmetinis vidurkis. Bendras laikas apskaičiuojamas sudedant penkių matuojamų etapų laikus.
