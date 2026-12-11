@@ -208,3 +208,28 @@ Laiko sumažėjimas procentais apskaičiuotas pagal formulę:
 | 10 000 000      | 3 897 138  | 6 102 862 |
 
 Naudojant abu konteinerius ir kartojant bandymus, studentų pasiskirstymas į grupes išliko vienodas.
+
+### v0.3 tyrimo išvados
+
+- Abu konteineriai (`std::vector` ir `std::list`) sėkmingai apdorojo visus penkis skirtingo dydžio studentų duomenų failus.
+- Iš viso atlikta 30 spartos bandymų, kurių metu apdoroti 66 666 000 studentų įrašų.
+- Visuose tirtuose duomenų rinkiniuose bendras išmatuotas operacijų laikas buvo mažesnis naudojant `std::list`.
+- Didėjant studentų kiekiui, bendro vykdymo laiko skirtumas tarp konteinerių didėjo.
+- Apdorojant 10 milijonų studentų, `std::vector` operacijos vidutiniškai truko 92,50 s, o `std::list` – 50,93 s.
+- Naudojant `std::list`, bendras išmatuotas 10 milijonų studentų apdorojimo laikas sumažėjo 44,94 %, sutaupant apie 41,57 s.
+- Didžiausias konteinerių spartos skirtumas pastebėtas rūšiavimo etape. Rūšiuojant 10 milijonų studentų, `std::list` buvo apie 6,25 karto spartesnis.
+- Galutinių pažymių skaičiavimas visuose tirtuose duomenų rinkiniuose buvo spartesnis naudojant `std::vector`.
+- Duomenų nuskaitymo, skirstymo ir išvedimo laikų skirtumai buvo mažesni nei rūšiavimo laikų skirtumai.
+- Abiejų konteinerių studentų skirstymo į grupes rezultatai sutapo.
+
+### Konteinerių spartos skirtumų paaiškinimas
+
+`std::vector` elementai saugomi vientisoje atminties srityje, todėl nuoseklus elementų pasiekimas leidžia efektyviau išnaudoti procesoriaus spartinančiąją atmintį. Tai gali paaiškinti spartesnį galutinių pažymių skaičiavimą.
+
+`std::list` elementai saugomi atskiruose tarpusavyje susietuose mazguose. Rūšiuojant su `list.sort()`, keičiamos mazgų tarpusavio nuorodos, todėl nereikia perkelti pačių studentų objektų.
+
+Naudojant `std::vector`, rūšiavimas atliekamas su `std::sort()`, kurio metu studentų objektai gali būti perkeliami arba sukeičiami vietomis.
+
+Abiejų rūšiavimo algoritmų laiko sudėtingumas yra O(n log n), tačiau praktinė jų sparta priklauso nuo duomenų struktūros, objektų dydžio, algoritmo realizacijos ir kompiliatoriaus optimizacijų.
+
+Šio tyrimo rezultatai rodo, kad konkrečioje programos realizacijoje ir testavimo aplinkoje `std::list` buvo efektyvesnis pagal bendrą išmatuotą operacijų laiką. Tačiau tai nereiškia, kad `std::list` visais atvejais yra spartesnis už `std::vector`.
