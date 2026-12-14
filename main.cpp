@@ -48,6 +48,33 @@ void skirstyti1(const Konteineris& studentai,
         }
     }
 }
+
+// 2 strategija - studentu skirstymas naudojant vector
+void skirstyti2(vector<Studentas>& studentai,
+                vector<Studentas>& vargsiukai,
+                int vertinimoBudas) {
+    auto it = studentai.begin();
+
+    while (it != studentai.end()) {
+        double galutinis;
+
+        if (vertinimoBudas == 1) {
+            galutinis = it->galutinisVid;
+        }
+        else {
+            galutinis = it->galutinisMed;
+        }
+
+        if (galutinis < 5.0) {
+            vargsiukai.push_back(*it);
+            it = studentai.erase(it);
+        }
+        else {
+            ++it;
+        }
+    }
+}
+
 template <typename Konteineris>
 int vykdytiPrograma() {
     srand(time(nullptr));
