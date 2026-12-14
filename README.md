@@ -36,7 +36,47 @@ Objektinio programavimo užduotis.
 - Atlikta 30 spartos bandymų ir apskaičiuoti jų rezultatų vidurkiai.
 - Tyrimo rezultatų dokumentavimas lentelėmis, nuotraukomis ir išvadomis.
 
+### v1.0
+
+- Trys studentų skirstymo strategijos abiem konteineriams.
+- Optimizuotas `std::vector` skirstymas naudojant `reserve()`, `count_if()`, `copy_if()` ir `remove_copy_if()`.
+- Optimizuotas `std::list` skirstymas naudojant `splice()`.
+- Apytikslis konteinerių atminties sąnaudų įvertinimas prieš skirstymą ir po jo.
+- CMake kompiliavimo sistema (C++17).
+- Automatizuotas 81 spartos bandymo vykdymas ir rezultatų išsaugojimas CSV formatu.
+
 ## Programos paleidimas
+
+### Diegimas ir kompiliavimas naudojant CMake (v1.0)
+
+Reikalingas C++17 palaikantis kompiliatorius, CMake 3.16 arba naujesnis ir pasirinkta kompiliavimo sistema (šiame tyrime – Ninja).
+
+Windows sistemoje, naudojant MSYS2 UCRT64 terminalą, reikalingus įrankius galima įdiegti taip:
+
+```bash
+pacman -S mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja
+```
+
+Atsisiuntus v1.0 šaltinio kodą iš GitHub, projekto kataloge vykdomos komandos:
+
+```bash
+cmake -S . -B build -G Ninja
+cmake --build build
+./build/StudentuVidurkiai.exe
+```
+
+### Naudojimosi instrukcija
+
+1. Pasirinkti konteinerį: `1` – Vector, `2` – List.
+2. Pasirinkti duomenų įvedimą: `1` – rankinis, `2` – iš failo, `3` – failų generavimas.
+3. Nuskaitant failą, įvesti jo pavadinimą, pvz., `generuoti10000.txt`. Generavimo režimas sukuria penkis failus ir baigia programos darbą.
+4. Pasirinkti skirstymo strategiją (1, 2 arba 3).
+5. Pasirinkti rūšiavimą pagal vardą, pavardę, galutinį vidurkį arba medianą.
+6. Pasirinkti skirstymą pagal vidurkį arba medianą.
+
+Programa išveda operacijų laikus, atminties įverčius ir grupių dydžius. Rezultatai įrašomi į `vargsiukai.txt` ir `kietiakai.txt`. Kiekvienas paleidimas perrašo šiuos rezultatų failus. Programą rekomenduojama paleisti iš projekto katalogo, kuriame yra duomenų failai.
+
+### Alternatyvus kompiliavimas naudojant g++
 
 Kompiliavimas naudojant g++:
 
@@ -57,6 +97,9 @@ Programos paleidimas:
 - `studentas.cpp` – pažymių skaičiavimo funkcijos.
 - `failai.h` – darbo su failais funkcijų deklaracijos.
 - `failai.cpp` – failų nuskaitymas, generavimas ir rezultatų išvedimas.
+- `CMakeLists.txt` – CMake kompiliavimo konfigūracija.
+- `benchmark.sh` – automatizuoto testavimo scenarijus (Bash).
+- `benchmark_results/rezultatai.csv` – pirminiai v1.0 bandymų rezultatai.
 
 ## Testavimo aplinka
 
@@ -66,7 +109,7 @@ Programos paleidimas:
 - Kompiliatorius: g++ (MSYS2 UCRT64)
 - Papildomos kompiliatoriaus optimizacijos nenaudotos.
 
-## Studentų failų generavimo tyrimas
+## v0.2 Studentų failų generavimo tyrimas
 
 | Studentų kiekis | Generavimo laikas (s) |
 |----------------:|----------------------:|
@@ -76,7 +119,7 @@ Programos paleidimas:
 |   1 000 000     |       0.768757        |
 |   10 000 000    |       8.5172          |
 
-## Programos spartos tyrimas
+## v0.2 Programos spartos tyrimas
 
 Visuose testuose studentai buvo rūšiuojami pagal vardą ir skirstomi į grupes pagal galutinį pažymį, apskaičiuotą naudojant vidurkį.
 
@@ -104,7 +147,7 @@ Visi laikai pateikti sekundėmis.
 
 Bendras vidutinis laikas apskaičiuotas sudedant penkių išmatuotų operacijų laikų vidurkius prieš juos suapvalinant.
 
-## Tyrimo išvados
+## v0.2 Tyrimo išvados
 
 - Programa sėkmingai apdorojo visus penkis skirtingo dydžio studentų failus.
 - Iš viso atlikta 15 programos spartos bandymų.
@@ -284,3 +327,171 @@ Pateikiamos pasirinktų spartos bandymų nuotraukos, kuriose matomi atskirų pro
 ![List 10000000](screenshots/list_10000000.png)
 
 Nuotraukose pateikti pavienių bandymų rezultatai, o tyrimo lentelėse – trijų bandymų aritmetiniai vidurkiai.
+
+## v1.0 – Studentų skirstymo strategijų optimizavimo tyrimas
+
+### Tyrimo tikslas
+
+Palyginti trijų studentų skirstymo strategijų spartą ir apytiksles atminties sąnaudas naudojant `std::vector` ir `std::list` bei optimizuoti sparčiausią pradinę strategiją kiekvienam konteineriui.
+
+### Strategijų realizacija
+
+| Strategija | Vector | List |
+|---|---|---|
+| 1 | Studentai kopijuojami į du naujus vektorius; pradinis išsaugomas. | Studentai kopijuojami į du naujus sąrašus; pradinis išsaugomas. |
+| 2 | Vargšiukai kopijuojami į naują vektorių ir pašalinami iš pradinio naudojant `erase()`. | Vargšiukai kopijuojami į naują sąrašą ir pašalinami iš pradinio naudojant `erase()`. |
+| 3 | Optimizuota 1 strategija: `count_if()`, `reserve()`, `copy_if()`, `remove_copy_if()`. | Optimizuota 2 strategija: mazgai perkeliami naudojant `splice()`. |
+
+Pirmoji strategija abiem konteineriams yra O(n), tačiau išsaugo pradines ir papildomas studentų kopijas. Antroji strategija su Vector blogiausiu atveju yra O(n²), nes pašalinus elementą reikia perkelti paskesnius elementus. Su List ji yra O(n), nes atskiro mazgo pašalinimas pagal iteratorių atliekamas per pastovų laiką.
+
+Trečioji Vector strategija iš anksto suskaičiuoja vargšiukus ir rezervuoja tiksliai reikiamą vietą abiem grupėms. `copy_if()` kopijuoja vargšiukus, o `remove_copy_if()` – kietiakus. Nors atliekami keli perėjimai per duomenis, išvengiama pakartotinių vektorių talpos didinimų. Sudėtingumas O(n).
+
+Trečioji List strategija naudoja `splice()` atskiriems mazgams perkelti be studentų objektų kopijavimo ir naujų mazgų kūrimo. Sudėtingumas O(n). Visos strategijos išlaiko santykinę studentų tvarką kiekvienoje grupėje.
+
+### Tyrimo metodika
+
+Naudoti tie patys penki v0.2 sugeneruoti failai, kaip ir v0.3 tyrime. Studentai rūšiuoti pagal vardą ir skirstyti pagal galutinį vidurkį. Kiekvienai tirtai konteinerio, strategijos ir failo dydžio kombinacijai atlikti trys bandymai. Iš viso – 27 kombinacijos, 81 bandymas ir 166 698 000 apdorotų studentų įrašų (įskaitant pakartojimus).
+
+Vector 2 strategija tirta tik su 1 000 ir 10 000 studentų. Didesnių failų bandymai praleisti dėl kvadratinio laiko sudėtingumo ir didelių numatomų laiko sąnaudų. Lentelėse brūkšnys reiškia, kad bandymas neatliktas, o ne nulinį laiką.
+
+Naudota ta pati anksčiau aprašyta testavimo sistema (Ryzen 5 4600H, 16 GB RAM, 256 GB SSD, Windows, MSYS2 UCRT64). Programa sukompiliuota naudojant CMake 4.1.0, Ninja 1.13.1 ir g++, be papildomai įjungtų optimizacijų. Bandymai vykdyti nuosekliai, siekiant sumažinti pašalinių programų apkrovą.
+
+Automatizuotas testavimas paleidžiamas iš projekto katalogo, kuriame yra visi penki duomenų failai ir CMake sukurta vykdomoji programa:
+
+```bash
+bash benchmark.sh
+```
+
+Jeigu studentų duomenų failų nėra, pirmiausia reikia
+paleisti programą ir pasirinkti failų generavimo režimą.
+
+Scenarijus automatiškai pateikia meniu pasirinkimus, patikrina bendrą studentų skaičių ir įrašo kiekvieno bandymo laikus bei atminties įverčius. Pakartotinai paleidus scenarijų, CSV ir atitinkami žurnalai perrašomi. Pirminiai duomenys: [rezultatai.csv](benchmark_results/rezultatai.csv).
+
+Laikai matuoti naudojant `std::chrono::steady_clock`. Atminties skaičiavimas neįtrauktas į skirstymo laiką. Lentelėse pateikti trijų bandymų aritmetiniai vidurkiai, apskaičiuoti iš CSV duomenų.
+
+### Skirstymo sparta (s)
+
+#### Vector
+
+| Studentų kiekis | 1 strategija | 2 strategija | 3 strategija |
+|---:|---:|---:|---:|
+| 1 000 | 0.000487 | 0.031067 | 0.000228 |
+| 10 000 | 0.004114 | 3.066853 | 0.001940 |
+| 100 000 | 0.038856 | — | 0.021565 |
+| 1 000 000 | 0.425686 | — | 0.213657 |
+| 10 000 000 | 3.855000 | — | 2.152967 |
+
+#### List
+
+| Studentų kiekis | 1 strategija | 2 strategija | 3 strategija |
+|---:|---:|---:|---:|
+| 1 000 | 0.000340 | 0.000160 | 0.000042 |
+| 10 000 | 0.003365 | 0.001773 | 0.000317 |
+| 100 000 | 0.035581 | 0.019243 | 0.005710 |
+| 1 000 000 | 0.352211 | 0.191086 | 0.055740 |
+| 10 000 000 | 3.575440 | 1.928047 | 0.552873 |
+
+### Trečios strategijos pagreitėjimas
+
+Pagreitėjimas = pradinės sparčiausios strategijos vidutinis laikas / optimizuotos strategijos vidutinis laikas.
+
+| Studentų kiekis | Vector (S1 / S3) | List (S2 / S3) |
+|---:|---:|---:|
+| 1 000 | 2.14× | 3.78× |
+| 10 000 | 2.12× | 5.60× |
+| 100 000 | 1.80× | 3.37× |
+| 1 000 000 | 1.99× | 3.43× |
+| 10 000 000 | 1.79× | 3.49× |
+
+### Atminties sąnaudų įvertinimas
+
+Vector atveju sumuojamas konteinerio dydis, rezervuota elementų talpa (`capacity() * sizeof(Studentas)`) ir kiekvieno gyvo studento namų darbų vektoriaus rezervuota talpa. List atveju įvertinamas konteinerio dydis, studentų objektai, dvi rodyklės kiekvienam mazgui ir namų darbų vektorių talpa.
+
+Sumuojami visi trys konteineriai prieš skirstymą ir po jo. Įverčiai neapima papildomų dinamiškai paskirtų eilučių (`string`) buferių, paskirstymo tarnybinių duomenų ir laikinos atminties. Tai nėra viso proceso RAM ar didžiausio atminties naudojimo matavimas. Vienetas – MiB (1 MiB = 1 048 576 baitų).
+
+#### Atmintis prieš skirstymą (MiB)
+
+| Studentų kiekis | Vector | List |
+|---:|---:|---:|
+| 1 000 | 0.128517 | 0.141212 |
+| 10 000 | 1.940800 | 1.411510 |
+| 100 000 | 15.907400 | 14.114400 |
+| 1 000 000 | 131.074000 | 141.144000 |
+| 10 000 000 | 1982.730000 | 1411.440000 |
+
+#### Atmintis po skirstymo (MiB)
+
+| Studentų kiekis | Vector S1 | Vector S2 | Vector S3 | List S1 | List S2 | List S3 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 000 | 0.311653 | 0.183205 | 0.254402 | 0.282356 | 0.141212 | 0.141212 |
+| 10 000 | 3.444040 | 2.378300 | 3.199650 | 2.822940 | 1.411510 | 1.411510 |
+| 100 000 | 31.814800 | — | 28.495900 | 28.228800 | 14.114400 | 14.114400 |
+| 1 000 000 | 318.147000 | — | 256.959000 | 282.288000 | 141.144000 | 141.144000 |
+| 10 000 000 | 3517.470000 | — | 3241.590000 | 2822.880000 | 1411.440000 | 1411.440000 |
+
+#### Atminties pokytis (MiB)
+
+| Studentų kiekis | Vector S1 | Vector S2 | Vector S3 | List S1 | List S2 | List S3 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 000 | 0.183136 | 0.054688 | 0.125885 | 0.141144 | 0.000000 | 0.000000 |
+| 10 000 | 1.503230 | 0.437500 | 1.258850 | 1.411440 | 0.000000 | 0.000000 |
+| 100 000 | 15.907300 | — | 12.588500 | 14.114400 | 0.000000 | 0.000000 |
+| 1 000 000 | 187.073000 | — | 125.885000 | 141.144000 | 0.000000 | 0.000000 |
+| 10 000 000 | 1534.730000 | — | 1258.850000 | 1411.440000 | 0.000000 | 0.000000 |
+
+### Visų matuotų operacijų vidurkiai (s)
+
+| Studentų kiekis | Konteineris | Strategija | Nuskaitymas | Skaičiavimas | Rūšiavimas | Skirstymas | Išvedimas | Bendrai |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 000 | Vector | 1 | 0.002149 | 0.000257 | 0.002317 | 0.000487 | 0.003169 | 0.008378 |
+| 1 000 | Vector | 2 | 0.001968 | 0.000249 | 0.002066 | 0.031067 | 0.002900 | 0.038249 |
+| 1 000 | Vector | 3 | 0.002024 | 0.000247 | 0.002061 | 0.000228 | 0.002896 | 0.007455 |
+| 1 000 | List | 1 | 0.001918 | 0.000277 | 0.000296 | 0.000340 | 0.002922 | 0.005752 |
+| 1 000 | List | 2 | 0.001982 | 0.000280 | 0.000414 | 0.000160 | 0.002857 | 0.005693 |
+| 1 000 | List | 3 | 0.002004 | 0.000292 | 0.000412 | 0.000042 | 0.003039 | 0.005789 |
+| 10 000 | Vector | 1 | 0.018454 | 0.002683 | 0.027412 | 0.004114 | 0.016962 | 0.069624 |
+| 10 000 | Vector | 2 | 0.018084 | 0.002444 | 0.028711 | 3.066853 | 0.016765 | 3.132857 |
+| 10 000 | Vector | 3 | 0.017789 | 0.002438 | 0.027160 | 0.001940 | 0.017887 | 0.067215 |
+| 10 000 | List | 1 | 0.016858 | 0.003020 | 0.003928 | 0.003365 | 0.018267 | 0.045437 |
+| 10 000 | List | 2 | 0.017126 | 0.003080 | 0.004309 | 0.001773 | 0.018135 | 0.044423 |
+| 10 000 | List | 3 | 0.016778 | 0.002956 | 0.004137 | 0.000317 | 0.019043 | 0.043231 |
+| 100 000 | Vector | 1 | 0.176394 | 0.024734 | 0.335418 | 0.038856 | 0.159916 | 0.735317 |
+| 100 000 | Vector | 3 | 0.175440 | 0.024296 | 0.329250 | 0.021565 | 0.157057 | 0.707609 |
+| 100 000 | List | 1 | 0.168047 | 0.029058 | 0.055129 | 0.035581 | 0.164251 | 0.452066 |
+| 100 000 | List | 2 | 0.170918 | 0.029230 | 0.053465 | 0.019243 | 0.165416 | 0.438272 |
+| 100 000 | List | 3 | 0.168481 | 0.029400 | 0.054253 | 0.005710 | 0.166632 | 0.424475 |
+| 1 000 000 | Vector | 1 | 1.683287 | 0.239888 | 4.099447 | 0.425686 | 1.598890 | 8.047197 |
+| 1 000 000 | Vector | 3 | 1.684967 | 0.243882 | 4.105457 | 0.213657 | 1.602117 | 7.850079 |
+| 1 000 000 | List | 1 | 1.675743 | 0.286386 | 0.616522 | 0.352211 | 1.686310 | 4.617173 |
+| 1 000 000 | List | 2 | 1.681427 | 0.293561 | 0.618736 | 0.191086 | 1.675743 | 4.460554 |
+| 1 000 000 | List | 3 | 1.689953 | 0.287264 | 0.616996 | 0.055740 | 1.682563 | 4.332517 |
+| 10 000 000 | Vector | 1 | 18.570267 | 2.449627 | 49.927900 | 3.855000 | 15.695733 | 90.498527 |
+| 10 000 000 | Vector | 3 | 17.807133 | 2.400143 | 48.870467 | 2.152967 | 15.672533 | 86.903243 |
+| 10 000 000 | List | 1 | 16.793600 | 2.895647 | 7.634263 | 3.575440 | 16.380767 | 47.279717 |
+| 10 000 000 | List | 2 | 16.780533 | 2.917207 | 7.616350 | 1.928047 | 16.360333 | 45.602470 |
+| 10 000 000 | List | 3 | 16.761433 | 2.881380 | 7.629607 | 0.552873 | 16.402967 | 44.228259 |
+
+Bendras laikas yra penkių išmatuotų operacijų suma, ne viso proceso trukmė.
+
+### Studentų pasiskirstymas
+
+| Studentų kiekis | Vargšiukai | Kietiakai |
+|---:|---:|---:|
+| 1 000 | 370 | 630 |
+| 10 000 | 3 830 | 6 170 |
+| 100 000 | 39 198 | 60 802 |
+| 1 000 000 | 390 131 | 609 869 |
+| 10 000 000 | 3 897 138 | 6 102 862 |
+
+Visų 81 bandymo grupių dydžiai sutapo su ankstesnių tyrimų rezultatais.
+
+### v1.0 tyrimo išvados
+
+- Trečioji strategija buvo sparčiausia abiem konteineriams visuose tirtuose failų dydžiuose.
+- Vector 2 strategija su 10 000 studentų truko vidutiniškai 3,066853 s, o 1 strategija – 0,004114 s. Dažnas elementų šalinimas iš vektoriaus yra neefektyvus.
+- Apdorojant 10 milijonų studentų, Vector 3 strategija skirstymo laiką sumažino nuo 3,855000 s iki 2,152967 s (apie 1,79 karto).
+- List 3 strategija su 10 milijonų studentų skirstymą atliko per 0,552873 s, palyginti su 1,928047 s naudojant 2 strategiją (apie 3,49 karto).
+- List 3 strategija buvo sparčiausia skirstymo strategija su 10 milijonų studentų. Jos atminties įvertis po skirstymo – 1411,44 MiB, toks pat kaip List 2 strategijos.
+- List 1 strategijos atminties sąnaudos po skirstymo beveik padvigubėjo dėl studentų kopijavimo. List 2 ir 3 strategijų atminties įvertis nepadidėjo.
+- Vector 3 strategija sumažino atminties sąnaudas, palyginti su 1 strategija, tačiau vis tiek išlaiko pradinių studentų kopijas. Vector 2 strategija išlaiko pradinio vektoriaus rezervuotą talpą net pašalinus elementus.
+- Rezultatai galioja konkrečiai programos realizacijai, duomenims ir testavimo aplinkai; jie neįrodo, kad vienas konteineris visada spartesnis už kitą.
