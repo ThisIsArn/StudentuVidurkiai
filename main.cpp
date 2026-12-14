@@ -101,6 +101,30 @@ void skirstyti2(list<Studentas>& studentai,
     }
 }
 
+// Vector uzimamos atminties ivertinimas baitais
+size_t atmintiesDydis(const vector<Studentas>& studentai) {
+    size_t dydis = sizeof(studentai);
+    dydis += studentai.capacity() * sizeof(Studentas);
+
+    for (const Studentas& studentas : studentai) {
+        dydis += studentas.namuDarbai.capacity() * sizeof(int);
+    }
+
+    return dydis;
+}
+
+// List uzimamos atminties ivertinimas baitais
+size_t atmintiesDydis(const list<Studentas>& studentai) {
+    size_t dydis = sizeof(studentai);
+    dydis += studentai.size() * (sizeof(Studentas) + 2 * sizeof(void*));
+
+    for (const Studentas& studentas : studentai) {
+        dydis += studentas.namuDarbai.capacity() * sizeof(int);
+    }
+
+    return dydis;
+}
+
 template <typename Konteineris>
 int vykdytiPrograma() {
     srand(time(nullptr));
@@ -303,6 +327,8 @@ int vykdytiPrograma() {
         return 1;
     }
 
+    size_t atmintisPries = atmintiesDydis(studentai) + atmintiesDydis(vargsiukai) + atmintiesDydis(kietiakai);
+
     auto skirstymoPradzia = chrono::steady_clock::now();
 
     if (strategija == 1) {
@@ -313,6 +339,17 @@ int vykdytiPrograma() {
     }
 
     auto skirstymoPabaiga = chrono::steady_clock::now();
+
+    size_t atmintisPo = atmintiesDydis(studentai) + atmintiesDydis(vargsiukai) + atmintiesDydis(kietiakai);
+
+    cout << "\nApytiksle atmintis pries skirstyma: "
+         << atmintisPries / 1024.0 / 1024.0 << " MiB\n";
+
+    cout << "Apytiksle atmintis po skirstymo: "
+         << atmintisPo / 1024.0 / 1024.0 << " MiB\n";
+
+    cout << "Atminties pokytis: "
+         << (static_cast<double>(atmintisPo) - atmintisPries) / 1024.0 / 1024.0 << " MiB\n";
 
     chrono::duration<double> skirstymoTrukme = skirstymoPabaiga - skirstymoPradzia;
 
