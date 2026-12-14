@@ -8,6 +8,7 @@
 #include <ctime>
 #include <chrono>
 #include <iterator>
+#include <type_traits>
 #include "studentas.h"
 #include "failai.h"
 
@@ -132,6 +133,7 @@ void skirstyti3(const vector<Studentas>& studentai,
 // 3 strategija - optimizuota antra List strategija
 void skirstyti3(list<Studentas>& studentai,
                 list<Studentas>& vargsiukai,
+                list<Studentas>&,
                 int vertinimoBudas) {
     auto it = studentai.begin();
 
@@ -296,10 +298,11 @@ int vykdytiPrograma() {
     cout << "\nPasirinkite skirstymo strategija:\n";
     cout << "1 - Pirma strategija\n";
     cout << "2 - Antra strategija\n";
+    cout << "3 - Trecia strategija (optimizuota)\n";
     cout << "Pasirinkimas: ";
     cin >> strategija;
 
-    if (!cin || strategija < 1 || strategija > 2) {
+    if (!cin || strategija < 1 || strategija > 3) {
         cout << "Neteisingas pasirinkimas.\n";
         return 1;
     }
@@ -382,8 +385,11 @@ int vykdytiPrograma() {
     if (strategija == 1) {
         skirstyti1(studentai, vargsiukai, kietiakai, vertinimoBudas);
     }
-    else {
+    else if (strategija == 2) {
         skirstyti2(studentai, vargsiukai, vertinimoBudas);
+    }
+    else {
+        skirstyti3(studentai, vargsiukai, kietiakai, vertinimoBudas);
     }
 
     auto skirstymoPabaiga = chrono::steady_clock::now();
@@ -405,7 +411,12 @@ int vykdytiPrograma() {
          << skirstymoTrukme.count() << " sek.\n";
 
     cout << "\nVargsiuku kiekis: " << vargsiukai.size() << endl;
-    const Konteineris& stiprieji = (strategija == 1) ? kietiakai : studentai;
+    bool originalasIssaugotas =
+        strategija == 1 ||
+        (strategija == 3 &&
+         is_same<Konteineris, vector<Studentas>>::value);
+
+    const Konteineris& stiprieji = originalasIssaugotas ? kietiakai : studentai;
 
     cout << "Kietiaku kiekis: " << stiprieji.size() << endl;
     
@@ -451,7 +462,7 @@ int vykdytiPrograma() {
             }
         };
 
-        if (strategija == 1) {
+        if (originalasIssaugotas) {
             spausdinti(studentai);
         }
         else {
