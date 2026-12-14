@@ -495,3 +495,35 @@ Visų 81 bandymo grupių dydžiai sutapo su ankstesnių tyrimų rezultatais.
 - List 1 strategijos atminties sąnaudos po skirstymo beveik padvigubėjo dėl studentų kopijavimo. List 2 ir 3 strategijų atminties įvertis nepadidėjo.
 - Vector 3 strategija sumažino atminties sąnaudas, palyginti su 1 strategija, tačiau vis tiek išlaiko pradinių studentų kopijas. Vector 2 strategija išlaiko pradinio vektoriaus rezervuotą talpą net pašalinus elementus.
 - Rezultatai galioja konkrečiai programos realizacijai, duomenims ir testavimo aplinkai; jie neįrodo, kad vienas konteineris visada spartesnis už kitą.
+
+### v1.0 kompiliavimo ir spartos bandymų nuotraukos
+
+#### Programos kompiliavimas naudojant CMake
+
+![CMake kompiliavimas](screenshots/v1_cmake.png)
+
+#### Vector – 1 strategija
+
+![Vector S1](screenshots/v1_vector_s1.png)
+
+#### Vector – 2 strategija
+
+![Vector S2](screenshots/v1_vector_s2.png)
+
+#### Vector – 3 strategija
+
+![Vector S3](screenshots/v1_vector_s3.png)
+
+#### List – 1 strategija
+
+![List S1](screenshots/v1_list_s1.png)
+
+#### List – 2 strategija
+
+![List S2](screenshots/v1_list_s2.png)
+
+#### List – 3 strategija
+
+![List S3](screenshots/v1_list_s3.png)
+
+Visų šešių strategijų nuotraukose pateikti automatizuoto testavimo pirmojo bandymo su 10 000 studentų rezultatai. Nuotraukose matomi pavienių bandymų rezultatai, o tyrimo lentelėse pateikti trijų bandymų aritmetiniai vidurkiai.
