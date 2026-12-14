@@ -7,6 +7,7 @@
 #include <cstdlib>
 #include <ctime>
 #include <chrono>
+#include <iterator>
 #include "studentas.h"
 #include "failai.h"
 
@@ -99,6 +100,33 @@ void skirstyti2(list<Studentas>& studentai,
             ++it;
         }
     }
+}
+
+// 3 strategija - optimizuota pirma Vector strategija
+void skirstyti3(const vector<Studentas>& studentai,
+                vector<Studentas>& vargsiukai,
+                vector<Studentas>& kietiakai,
+                int vertinimoBudas) {
+
+    auto silpnas = [vertinimoBudas](const Studentas& studentas) {
+        double galutinis = (vertinimoBudas == 1)
+            ? studentas.galutinisVid
+            : studentas.galutinisMed;
+
+        return galutinis < 5.0;
+    };
+
+    size_t kiekis = count_if(studentai.begin(),
+                             studentai.end(), silpnas);
+
+    vargsiukai.reserve(kiekis);
+    kietiakai.reserve(studentai.size() - kiekis);
+
+    copy_if(studentai.begin(), studentai.end(),
+            back_inserter(vargsiukai), silpnas);
+
+    remove_copy_if(studentai.begin(), studentai.end(),
+                   back_inserter(kietiakai), silpnas);
 }
 
 // Vector uzimamos atminties ivertinimas baitais
