@@ -129,6 +129,26 @@ void skirstyti3(const vector<Studentas>& studentai,
                    back_inserter(kietiakai), silpnas);
 }
 
+// 3 strategija - optimizuota antra List strategija
+void skirstyti3(list<Studentas>& studentai,
+                list<Studentas>& vargsiukai,
+                int vertinimoBudas) {
+    auto it = studentai.begin();
+
+    while (it != studentai.end()) {
+        double galutinis = (vertinimoBudas == 1)
+            ? it->galutinisVid : it->galutinisMed;
+
+        if (galutinis < 5.0) {
+            auto silpnas = it++;
+            vargsiukai.splice(vargsiukai.end(), studentai, silpnas);
+        }
+        else {
+            ++it;
+        }
+    }
+}
+
 // Vector uzimamos atminties ivertinimas baitais
 size_t atmintiesDydis(const vector<Studentas>& studentai) {
     size_t dydis = sizeof(studentai);
