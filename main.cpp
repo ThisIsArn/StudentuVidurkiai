@@ -219,6 +219,19 @@ int vykdytiPrograma() {
         return 0;
     }
 
+    int strategija;
+
+    cout << "\nPasirinkite skirstymo strategija:\n";
+    cout << "1 - Pirma strategija\n";
+    cout << "2 - Antra strategija\n";
+    cout << "Pasirinkimas: ";
+    cin >> strategija;
+
+    if (!cin || strategija < 1 || strategija > 2) {
+        cout << "Neteisingas pasirinkimas.\n";
+        return 1;
+    }
+
     auto skaiciavimoPradzia = chrono::steady_clock::now();
 
     for (Studentas& studentas : studentai) {
@@ -292,7 +305,12 @@ int vykdytiPrograma() {
 
     auto skirstymoPradzia = chrono::steady_clock::now();
 
-    skirstyti1(studentai, vargsiukai, kietiakai, vertinimoBudas);
+    if (strategija == 1) {
+        skirstyti1(studentai, vargsiukai, kietiakai, vertinimoBudas);
+    }
+    else {
+        skirstyti2(studentai, vargsiukai, vertinimoBudas);
+    }
 
     auto skirstymoPabaiga = chrono::steady_clock::now();
 
@@ -302,12 +320,14 @@ int vykdytiPrograma() {
          << skirstymoTrukme.count() << " sek.\n";
 
     cout << "\nVargsiuku kiekis: " << vargsiukai.size() << endl;
-    cout << "Kietiaku kiekis: " << kietiakai.size() << endl;
+    const Konteineris& stiprieji = (strategija == 1) ? kietiakai : studentai;
+
+    cout << "Kietiaku kiekis: " << stiprieji.size() << endl;
     
     auto isvedimoPradzia = chrono::steady_clock::now();
 
     isvestiFaila(vargsiukai, "vargsiukai.txt");
-    isvestiFaila(kietiakai, "kietiakai.txt");
+    isvestiFaila(stiprieji, "kietiakai.txt");
 
     auto isvedimoPabaiga = chrono::steady_clock::now();
 
@@ -316,7 +336,7 @@ int vykdytiPrograma() {
     cout << "Rezultatu irasymo i failus laikas: "
          << isvedimoTrukme.count() << " sek.\n";
 
-    if (duomenuBudas == 1 || studentai.size() <= 100) {
+    if (duomenuBudas == 1 || vargsiukai.size() + stiprieji.size() <= 100) {
         cout << "\n" << left
              << setw(16) << "Vardas"
              << setw(16) << "Pavarde"
@@ -330,18 +350,28 @@ int vykdytiPrograma() {
         cout << endl;
         cout << string(90, '-') << endl;
 
-        for (const Studentas& studentas : studentai) {
-            cout << left
-                 << setw(16) << studentas.vardas
-                 << setw(16) << studentas.pavarde
-                 << setw(20) << fixed << setprecision(2) << studentas.galutinisVid
-                 << setw(21) << studentas.galutinisMed;
+        auto spausdinti = [&](const Konteineris& grupe) {
+            for (const Studentas& studentas : grupe) {
+                cout << left
+                     << setw(16) << studentas.vardas
+                     << setw(16) << studentas.pavarde
+                     << setw(20) << fixed << setprecision(2) << studentas.galutinisVid
+                     << setw(21) << studentas.galutinisMed;
 
-                 if (duomenuBudas == 1) {
+                if (duomenuBudas == 1) {
                     cout << &studentas;
-                 }
+                }
 
-                 cout << endl;
+                cout << endl;
+            }
+        };
+
+        if (strategija == 1) {
+            spausdinti(studentai);
+        }
+        else {
+            spausdinti(vargsiukai);
+            spausdinti(studentai);
         }
     }
     return 0;
