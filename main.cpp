@@ -24,6 +24,30 @@ void rusiuotiStudentus(list<Studentas>& studentai,
     studentai.sort(palyginimas);
 }
 
+// 1 strategija - studentu kopijavimas i du naujus konteinerius
+template <typename Konteineris>
+void skirstyti1(const Konteineris& studentai,
+                Konteineris& vargsiukai,
+                Konteineris& kietiakai,
+                int vertinimoBudas) {
+    for (const Studentas& studentas : studentai) {
+        double galutinis;
+
+        if (vertinimoBudas == 1) {
+            galutinis = studentas.galutinisVid;
+        }
+        else {
+            galutinis = studentas.galutinisMed;
+        }
+
+        if (galutinis < 5.0) {
+            vargsiukai.push_back(studentas);
+        }
+        else {
+            kietiakai.push_back(studentas);
+        }
+    }
+}
 template <typename Konteineris>
 int vykdytiPrograma() {
     srand(time(nullptr));
@@ -215,23 +239,7 @@ int vykdytiPrograma() {
 
     auto skirstymoPradzia = chrono::steady_clock::now();
 
-    for (const Studentas& studentas : studentai) {
-        double galutinis;
-
-        if (vertinimoBudas == 1) {
-            galutinis = studentas.galutinisVid;
-        }
-        else {
-            galutinis = studentas.galutinisMed;
-        }
-
-        if (galutinis < 5.0) {
-            vargsiukai.push_back(studentas);
-        }
-        else {
-            kietiakai.push_back(studentas);
-        }
-    }
+    skirstyti1(studentai, vargsiukai, kietiakai, vertinimoBudas);
 
     auto skirstymoPabaiga = chrono::steady_clock::now();
 
